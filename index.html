@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikah Törenimize Davetlisiniz!</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: linear-gradient(160deg, #faf7f2 0%, #f5f0e8 100%); font-family: 'Inter', sans-serif; }
+  .inv-wrap { min-height: 100vh; padding: 0 0 3rem; }
+  .hero { text-align: center; padding: 3.5rem 2rem 2.5rem; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.2em; color: #9c8a6e; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .hero-names { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; color: #3a2e1e; line-height: 1.15; margin: 0 0 0.4rem; }
+  .hero-names em { font-style: italic; color: #7a5c3a; }
+  .hero-amp { color: #c9a96e; font-size: 2rem; display: block; margin: 0.2rem 0; }
+  .divider-ornament { text-align: center; color: #c9a96e; font-size: 1.4rem; margin: 1.2rem 0; letter-spacing: 6px; }
+  .countdown-section { background: #3a2e1e; color: #f5f0e8; padding: 1.8rem 2rem; text-align: center; }
+  .countdown-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #c9a96e; margin-bottom: 1rem; }
+  .countdown-grid { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
+  .cd-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 500; color: #f5f0e8; line-height: 1; }
+  .cd-text { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a96e; margin-top: 4px; }
+  .cd-sep { font-size: 2rem; color: #c9a96e; line-height: 1; padding-top: 0.2rem; }
+  .info-section { padding: 2.5rem 2rem; max-width: 520px; margin: 0 auto; }
+  .info-card { background: #fff; border: 0.5px solid #e8dfd0; border-radius: 12px; padding: 1.4rem 1.6rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 1rem; }
+  .info-icon { font-size: 20px; color: #c9a96e; margin-top: 2px; flex-shrink: 0; }
+  .info-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9c8a6e; margin-bottom: 3px; }
+  .info-val { font-size: 15px; color: #3a2e1e; font-weight: 500; }
+  .info-sub { font-size: 13px; color: #7a6a55; margin-top: 2px; }
+  .dress-badge { display: inline-block; background: #f5f0e8; border: 0.5px solid #c9a96e; color: #7a5c3a; font-size: 12px; padding: 3px 10px; border-radius: 20px; margin-top: 6px; letter-spacing: 0.05em; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #3a2e1e; text-align: center; margin: 2rem 0 1.2rem; font-style: italic; }
+  .rsvp-card { background: #fff; border: 0.5px solid #e8dfd0; border-radius: 12px; padding: 1.6rem; margin-bottom: 1rem; }
+
+  .out-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#ffffff; border:1.5px solid #3a2e1e; border-radius:8px; padding:0.9rem; color:#3a2e1e; font-size:14px; font-weight:500; cursor:pointer; margin-bottom:0.8rem; font-family:'Inter',sans-serif; box-sizing:border-box; transition: background 0.18s ease, color 0.18s ease; }
+  .out-btn i { color: #3a2e1e; transition: color 0.18s ease; }
+  .out-btn:hover { background:#3a2e1e; color:#f5f0e8; }
+  .out-btn:hover i { color:#f5f0e8; }
+
+  .name-input { width:100%; box-sizing:border-box; border:1.5px solid #3a2e1e; border-radius:8px; padding:0.75rem 1rem; font-size:14px; color:#3a2e1e; background:#ffffff; margin-bottom:0.8rem; font-family:'Inter',sans-serif; outline:none; transition: border-color 0.18s ease; }
+  .name-input::placeholder { color:#a89a82; }
+  .name-input:focus { border-color:#c9a96e; }
+
+  .attend-btn { padding:0.75rem; border-radius:8px; border:1.5px solid #3a2e1e; background:#ffffff; color:#3a2e1e; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif; box-sizing:border-box; transition: background 0.18s ease, color 0.18s ease; }
+  .attend-btn i { color:#3a2e1e; transition: color 0.18s ease; }
+  .attend-btn:hover { background:#3a2e1e; color:#f5f0e8; }
+  .attend-btn:hover i { color:#f5f0e8; }
+  .attend-btn.active-yes, .attend-btn.active-yes i { background:#3a2e1e; color:#f5f0e8; }
+  .attend-btn.active-no, .attend-btn.active-no i { background:#8b3a35; border-color:#8b3a35; color:#f5f0e8; }
+
+  .plus-select { border:1.5px solid #3a2e1e; border-radius:8px; padding:0.5rem; font-size:14px; color:#3a2e1e; background:#ffffff; font-family:'Inter',sans-serif; flex:1; }
+
+  .submit-btn { width:100%; background:#3a2e1e; color:#f5f0e8; border:1.5px solid #3a2e1e; border-radius:8px; padding:1rem; font-size:15px; font-weight:500; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.04em; box-sizing:border-box; transition: opacity 0.18s ease; }
+  .submit-btn:hover { opacity:0.85; }
+  .submit-btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+  .map-btn, .photo-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:#3a2e1e; color:#f5f0e8; border:1.5px solid #3a2e1e; border-radius:10px; padding:1rem; font-size:15px; font-weight:500; cursor:pointer; font-family:'Inter',sans-serif; margin-bottom:1rem; box-sizing:border-box; transition: opacity 0.18s ease; text-decoration:none; }
+  .map-btn:hover, .photo-btn:hover { opacity:0.85; }
+  .map-btn i, .photo-btn i { color:#f5f0e8; }
+
+  .success-msg { text-align: center; padding: 1.5rem; color: #3a6a4a; background: #eaf5ee; border-radius: 10px; font-size: 14px; display: none; }
+  .error-msg { text-align: center; padding: 1rem; color: #8b3a35; background: #f5e8e8; border-radius: 10px; font-size: 13px; display: none; margin-top: 0.6rem; }
+  .map-section { padding: 0 2rem; max-width: 520px; margin: 0 auto 2rem; }
+  .qr-wrap { background: #fff; border: 0.5px solid #e8dfd0; border-radius: 12px; padding: 1.4rem; text-align: center; }
+  .qr-label { font-size: 12px; color: #5c4f3d; margin-bottom: 0.8rem; letter-spacing: 0.08em; }
+  #qr-canvas-holder, #qr-canvas-holder-photo { display: flex; justify-content: center; align-items: center; min-height: 150px; }
+  .photo-note { font-size: 11px; color: #b0a090; margin-top: 8px; }
+  .footer { text-align: center; padding: 2rem 2rem 0; font-size: 12px; color: #b0a090; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<div class="inv-wrap">
+  <div class="hero">
+    <p class="hero-eyebrow">Nikah Törenimize Davetlisiniz</p>
+    <div class="hero-names"><em>Elif Afra</em></div>
+    <span class="hero-amp">&</span>
+    <div class="hero-names"><em>Cem Sefa</em></div>
+    <div class="divider-ornament">✦ ✦ ✦</div>
+    <p style="font-size:14px;color:#9c8a6e;letter-spacing:0.06em;margin:0;">12 Eylül 2026 · Saat 16:00</p>
+  </div>
+
+  <div class="countdown-section">
+    <p class="countdown-label">Büyük Güne Kalan Süre</p>
+    <div class="countdown-grid">
+      <div class="cd-unit"><span class="cd-num" id="cd-g">--</span><span class="cd-text">Gün</span></div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-text">Saat</span></div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-text">Dakika</span></div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-sn">--</span><span class="cd-text">Saniye</span></div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-card">
+      <i class="ti ti-calendar-event info-icon" aria-hidden="true"></i>
+      <div>
+        <div class="info-label">Tarih & Saat</div>
+        <div class="info-val">12 Eylül 2026, Cumartesi</div>
+        <div class="info-sub">Saat 16:00 – 16:40</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <i class="ti ti-building info-icon" aria-hidden="true"></i>
+      <div>
+        <div class="info-label">Mekan</div>
+        <div class="info-val">Hayat Park Nikah Salonu</div>
+        <div class="info-sub">Konyaaltı / Antalya</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <i class="ti ti-shirt info-icon" aria-hidden="true"></i>
+      <div>
+        <div class="info-label">Kıyafet Kodu</div>
+        <div class="info-val">Şık / Smart Casual</div>
+        <div class="info-sub">Rahat ama özenli bir görünüm bekliyoruz.</div>
+        <span class="dress-badge">Renk Tercihi: Açık Tonlar</span>
+      </div>
+    </div>
+
+    <p class="section-title">Takvime Ekle</p>
+    <button class="out-btn" onclick="addToGoogle()"><i class="ti ti-brand-google" aria-hidden="true"></i> Google Takvim'e Ekle</button>
+    <button class="out-btn" onclick="downloadICS()"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Apple / Outlook (.ics) İndir</button>
+
+    <p class="section-title">Katılım Bildirimi</p>
+    <div class="rsvp-card">
+      <input type="text" id="rsvp-name" class="name-input" placeholder="Adınız Soyadınız" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.8rem;">
+        <button id="btn-yes" class="attend-btn" onclick="selectAttend('yes')"><i class="ti ti-circle-check" aria-hidden="true"></i> Katılıyorum</button>
+        <button id="btn-no" class="attend-btn" onclick="selectAttend('no')"><i class="ti ti-circle-x" aria-hidden="true"></i> Katılamıyorum</button>
+      </div>
+      <div id="plus1-row" style="display:none;align-items:center;gap:10px;margin-bottom:1rem;font-size:13px;color:#3a2e1e;">
+        <i class="ti ti-users" aria-hidden="true" style="color:#3a2e1e;"></i>
+        <span>Beraberinizde</span>
+        <select id="rsvp-plus" class="plus-select">
+          <option value="0">Sadece ben</option>
+          <option value="1">+1 kişi</option>
+          <option value="2">+2 kişi</option>
+          <option value="3">+3 kişi</option>
+        </select>
+      </div>
+      <button class="submit-btn" id="submit-btn" onclick="submitRSVP()">Gönder</button>
+      <div class="success-msg" id="rsvp-success"><i class="ti ti-circle-check"></i> Teşekkürler! Yanıtınız alındı 🎉</div>
+      <div class="error-msg" id="rsvp-error">Bir şeyler ters gitti, lütfen tekrar deneyin.</div>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <p class="section-title">Konum</p>
+    <a class="map-btn" id="map-link" href="https://maps.app.goo.gl/SNZMCUCrbq1EZKhk8" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i> Adrese Git</a>
+    <div class="qr-wrap">
+      <p class="qr-label">📱 Telefonda açmak için QR okutun</p>
+      <div id="qr-canvas-holder"></div>
+      <p style="font-size:11px;color:#b0a090;margin-top:8px;">Hayat Park Nikah Salonu, Konyaaltı (giriş üst taraf)</p>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <p class="section-title">Anılarınızı Paylaşın</p>
+    <a class="photo-btn" id="photo-link" href="https://forms.gle/XV2ttRiHQfiNsjMz6" target="_blank" rel="noopener"><i class="ti ti-camera" aria-hidden="true"></i> Fotoğraf Yükle</a>
+    <div class="qr-wrap">
+      <p class="qr-label">📸 Bizimle 4 güzel fotoğrafı paylaşabilirsiniz.</p>
+      <div id="qr-canvas-holder-photo"></div>
+      <p class="photo-note">Anılarınız bizim için çok değerli 🤍</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Elif Afra & Cem Sefa · 12.09.2026</p>
+    <p style="margin-top:4px;">Varlığınız en güzel hediyemiz 🤍</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  var attendChoice = '';
+  var MAP_URL = 'https://maps.app.goo.gl/SNZMCUCrbq1EZKhk8';
+  var PHOTO_URL = 'https://forms.gle/XV2ttRiHQfiNsjMz6';
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwYdFHxKxJYaUEjTEX6ttMZTLZ1-TYIIct-e4YwNV7CadYyhueEOoyUBZ5XP-_Kn-AT/exec';
+
+  try {
+    new QRCode(document.getElementById('qr-canvas-holder'), {
+      text: MAP_URL, width: 140, height: 140,
+      colorDark: '#3a2e1e', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch (e) {
+    document.getElementById('qr-canvas-holder').innerHTML = '<p style="font-size:12px;color:#b0a090;">QR yüklenemedi, lütfen Adrese Git butonunu kullanın.</p>';
+  }
+
+  try {
+    new QRCode(document.getElementById('qr-canvas-holder-photo'), {
+      text: PHOTO_URL, width: 140, height: 140,
+      colorDark: '#3a2e1e', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch (e) {
+    document.getElementById('qr-canvas-holder-photo').innerHTML = '<p style="font-size:12px;color:#b0a090;">QR yüklenemedi, lütfen Fotoğraf Yükle butonunu kullanın.</p>';
+  }
+
+  function countdown() {
+    var target = new Date('2026-09-12T16:00:00');
+    var now = new Date();
+    var diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('cd-g').textContent = '0';
+      document.getElementById('cd-s').textContent = '00';
+      document.getElementById('cd-d').textContent = '00';
+      document.getElementById('cd-sn').textContent = '00';
+      return;
+    }
+    var g = Math.floor(diff / 86400000);
+    var s = Math.floor((diff % 86400000) / 3600000);
+    var d = Math.floor((diff % 3600000) / 60000);
+    var sn = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-g').textContent = g;
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-sn').textContent = String(sn).padStart(2,'0');
+  }
+  countdown();
+  setInterval(countdown, 1000);
+
+  function selectAttend(val) {
+    attendChoice = val;
+    var yesBtn = document.getElementById('btn-yes');
+    var noBtn = document.getElementById('btn-no');
+    yesBtn.classList.remove('active-yes');
+    noBtn.classList.remove('active-no');
+    if (val === 'yes') { yesBtn.classList.add('active-yes'); }
+    else { noBtn.classList.add('active-no'); }
+    document.getElementById('plus1-row').style.display = val==='yes' ? 'flex' : 'none';
+  }
+
+  function submitRSVP() {
+    var name = document.getElementById('rsvp-name').value.trim();
+    if (!name) { alert('Lütfen adınızı girin.'); return; }
+    if (!attendChoice) { alert('Lütfen katılım durumunuzu seçin.'); return; }
+    var plus = attendChoice === 'yes' ? document.getElementById('rsvp-plus').value : '0';
+    var status = attendChoice === 'yes' ? 'Katılıyor' : 'Katılamıyor';
+
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Gönderiliyor...';
+    document.getElementById('rsvp-error').style.display = 'none';
+
+    var params = new URLSearchParams({ name: name, status: status, plus: plus });
+    fetch(SHEET_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' })
+      .then(function() { showSuccess(); })
+      .catch(function() { showError(); });
+  }
+
+  function showSuccess() {
+    document.getElementById('rsvp-success').style.display = 'block';
+    document.getElementById('rsvp-name').value = '';
+    attendChoice = '';
+    document.getElementById('btn-yes').classList.remove('active-yes');
+    document.getElementById('btn-no').classList.remove('active-no');
+    document.getElementById('plus1-row').style.display = 'none';
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = false;
+    btn.textContent = 'Gönder';
+  }
+
+  function showError() {
+    document.getElementById('rsvp-error').style.display = 'block';
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = false;
+    btn.textContent = 'Gönder';
+  }
+
+  function addToGoogle() {
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Elif+Afra+%26+Cem+Sefa+Nikah%C4%B1&dates=20260912T130000Z/20260912T133900Z&details=Hayat+Park+Nikah+Salonu,+Konyaalt%C4%B1+%2F+Antalya&location=Hayat+Park+Nikah+Salonu+Konyaalti+Antalya';
+    window.open(url, '_blank');
+  }
+
+  function downloadICS() {
+    var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20260912T130000Z\r\nDTEND:20260912T133900Z\r\nSUMMARY:Elif Afra & Cem Sefa Nikahı\r\nLOCATION:Hayat Park Nikah Salonu\\, Konyaaltı / Antalya\r\nDESCRIPTION:Nikah törenimize bekliyoruz!\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    var blob = new Blob([ics], {type:'text/calendar'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nikah-davetiyesi.ics';
+    a.click();
+  }
+</script>
+
+</body>
+</html>
